@@ -1,19 +1,13 @@
 class Solution {
-    public char repeatedCharacter(String s) {
-        boolean[] seen = new boolean[26];
-
-        for(int i = 0; i < s.length(); i++) {
-            char ch = s.charAt(i);
-
-            int index = ch - 'a';
-
-            if(seen[index]) {
-                return ch;
-            }
-
-            seen[index] = true;
+    public char repeatedCharacter(String str) {
+        HashSet<Character> set = new HashSet<>();
+        for(int i = 0; i<str.length();i++) {
+           char ch = str.charAt(i);
+           if(set.contains(ch)) {
+            return ch;
+           }
+           set.add(ch);
         }
-
         return ' ';
     }
 }
